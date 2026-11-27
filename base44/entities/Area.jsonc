@@ -1,0 +1,53 @@
+{
+  "name": "Area",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "cultura": {
+      "type": "string"
+    },
+    "pos_x": {
+      "type": "number",
+      "description": "posi\u00e7\u00e3o X no mapa (0-100)"
+    },
+    "pos_y": {
+      "type": "number",
+      "description": "posi\u00e7\u00e3o Y no mapa (0-100)"
+    },
+    "largura": {
+      "type": "number"
+    },
+    "altura": {
+      "type": "number"
+    },
+    "responsavel": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nome"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

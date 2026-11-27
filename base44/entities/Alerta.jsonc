@@ -1,0 +1,97 @@
+{
+  "name": "Alerta",
+  "type": "object",
+  "properties": {
+    "funcionario_id": {
+      "type": "string"
+    },
+    "funcionario_nome": {
+      "type": "string"
+    },
+    "matricula": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "QUEDA",
+        "PEDIDO_AJUDA",
+        "AUSENCIA_MOVIMENTO",
+        "DISPOSITIVO_OFFLINE",
+        "RISCO_SOCIOEMOCIONAL"
+      ],
+      "description": "RISCO_SOCIOEMOCIONAL = alerta preventivo gerado pela IA/estresse elevado"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "data_hora": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "area_nome": {
+      "type": "string"
+    },
+    "prioridade": {
+      "type": "string",
+      "enum": [
+        "ALTA",
+        "MEDIA",
+        "BAIXA"
+      ],
+      "default": "ALTA"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "AGUARDANDO",
+        "EM_ATENDIMENTO",
+        "ATENDIDO"
+      ],
+      "default": "AGUARDANDO"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "pos_x": {
+      "type": "number"
+    },
+    "pos_y": {
+      "type": "number"
+    },
+    "respondeu": {
+      "type": "boolean",
+      "default": false
+    },
+    "responsavel_acionado": {
+      "type": "string"
+    },
+    "acionado_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "atendido_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "tipo"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": null,
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

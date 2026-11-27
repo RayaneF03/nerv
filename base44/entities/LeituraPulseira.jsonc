@@ -1,0 +1,49 @@
+{
+  "name": "LeituraPulseira",
+  "type": "object",
+  "properties": {
+    "funcionario_id": {
+      "type": "string"
+    },
+    "funcionario_nome": {
+      "type": "string"
+    },
+    "estresse": {
+      "type": "number",
+      "description": "N\u00edvel de estresse 0-100 (n\u00famero enviado pela pulseira)"
+    },
+    "movimento": {
+      "type": "boolean",
+      "description": "Sim/n\u00e3o \u2014 movimento detectado"
+    },
+    "risco": {
+      "type": "boolean",
+      "description": "Sim/n\u00e3o \u2014 sinal de risco socioemocional"
+    },
+    "protocolo": {
+      "type": "string",
+      "default": "LoRa 433MHz (baixa frequ\u00eancia)"
+    },
+    "data_hora": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "funcionario_id"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "ReuniaoSuporte",
+  "type": "object",
+  "properties": {
+    "funcionario_id": {
+      "type": "string"
+    },
+    "funcionario_nome": {
+      "type": "string"
+    },
+    "data_hora": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "CHECKIN",
+        "TERAPEUTA"
+      ],
+      "default": "CHECKIN",
+      "description": "CHECKIN = conversa de apoio; TERAPEUTA = sess\u00e3o com profissional de sa\u00fade"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "AGENDADA",
+        "REALIZADA",
+        "CANCELADA"
+      ],
+      "default": "AGENDADA"
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "funcionario_id",
+    "data_hora"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": null,
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

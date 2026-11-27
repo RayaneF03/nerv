@@ -1,0 +1,94 @@
+{
+  "name": "Funcionario",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "matricula": {
+      "type": "string"
+    },
+    "cargo": {
+      "type": "string"
+    },
+    "area_nome": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "NORMAL",
+        "ATENCAO",
+        "ALERTA",
+        "OFFLINE"
+      ],
+      "default": "NORMAL"
+    },
+    "dispositivo_codigo": {
+      "type": "string"
+    },
+    "turno": {
+      "type": "string"
+    },
+    "telefone_emergencia": {
+      "type": "string"
+    },
+    "ultima_atualizacao": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "pos_x": {
+      "type": "number"
+    },
+    "pos_y": {
+      "type": "number"
+    },
+    "estresse": {
+      "type": "number",
+      "description": "N\u00edvel de estresse 0-100 medido pela pulseira",
+      "default": 0
+    },
+    "socioemocional": {
+      "type": "string",
+      "enum": [
+        "ESTAVEL",
+        "ATENTO",
+        "CRITICO"
+      ],
+      "default": "ESTAVEL"
+    },
+    "encaminhamento": {
+      "type": "string",
+      "enum": [
+        "NENHUM",
+        "TERAPEUTA",
+        "SETOR_TRANQUILO"
+      ],
+      "default": "NENHUM",
+      "description": "Encaminhamento socioemocional sugerido/definido: terapeuta ou setor mais tranquilo"
+    }
+  },
+  "required": [
+    "nome"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": null,
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

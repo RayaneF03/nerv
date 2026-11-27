@@ -1,0 +1,68 @@
+{
+  "name": "Dispositivo",
+  "type": "object",
+  "properties": {
+    "codigo": {
+      "type": "string"
+    },
+    "modelo": {
+      "type": "string",
+      "default": "NERV Wear v1"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "relogio",
+        "pulseira"
+      ],
+      "default": "relogio",
+      "description": "Rel\u00f3gio NERV Wear padr\u00e3o ou pulseira b\u00f4nus (ESP32 + antena, protocolo de baixa frequ\u00eancia)"
+    },
+    "tem_antena": {
+      "type": "boolean",
+      "default": false
+    },
+    "protocolo": {
+      "type": "string",
+      "default": "LoRa 433MHz (baixa frequ\u00eancia)"
+    },
+    "conectado": {
+      "type": "boolean",
+      "default": true
+    },
+    "bateria": {
+      "type": "number"
+    },
+    "firmware": {
+      "type": "string"
+    },
+    "funcionario_nome": {
+      "type": "string"
+    },
+    "ultimo_sinal": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "codigo"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

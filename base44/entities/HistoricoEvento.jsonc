@@ -1,0 +1,54 @@
+{
+  "name": "HistoricoEvento",
+  "type": "object",
+  "properties": {
+    "funcionario_id": {
+      "type": "string"
+    },
+    "funcionario_nome": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "data_hora": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "respondeu": {
+      "type": "boolean",
+      "default": false
+    },
+    "gerou_alerta": {
+      "type": "boolean",
+      "default": false
+    },
+    "origem": {
+      "type": "string",
+      "default": "NERV Wear"
+    }
+  },
+  "required": [
+    "tipo"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
